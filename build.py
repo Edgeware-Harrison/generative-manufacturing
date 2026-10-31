@@ -3,6 +3,7 @@ BASE="https://whatisgenm.com"
 DEF="Generative Manufacturing (GenM) is the manufacturing paradigm in which AI compiles human intent into fulfillable physical outcomes, so the demand side speaks in intent and verified engineering paths make good on it."
 P1_SLUG="why-no-one-has-a-compiler-for-physical-things-yet"
 P2_SLUG="intent-not-drawings"
+P3_SLUG="where-defects-start"
 BIO="Harrison Chan, founder of Edgeware, defining Generative Manufacturing (GenM)."
 person={"@context":"https://schema.org","@type":"Person","@id":f"{BASE}/#person","name":"Harrison Chan","description":BIO,
  "jobTitle":"Founder","worksFor":{"@type":"Organization","name":"Edgeware"},
@@ -70,7 +71,7 @@ page("","Generative Manufacturing (GenM) | Harrison Chan",DEF,f'''<h1>Generative
 <p>Generative Manufacturing is my definition of the shift that starts to undo that separation.</p>
 <ul><li><a href="{BASE}/what-is-genm/">What is Generative Manufacturing (GenM)?</a>: the canonical definition</li>
 <li><a href="{BASE}/distinctions/">How Generative Manufacturing (GenM) differs from other uses of the term</a></li>
-<li><a href="{BASE}/essays/">Essays</a>, including <a href="{BASE}/essays/{P1_SLUG}/">Why no one has a compiler for physical things yet</a> and <a href="{BASE}/essays/{P2_SLUG}/">Intent, not drawings</a></li></ul>
+<li><a href="{BASE}/essays/">Essays</a>, including <a href="{BASE}/essays/{P1_SLUG}/">Why no one has a compiler for physical things yet</a>, <a href="{BASE}/essays/{P2_SLUG}/">Intent, not drawings</a> and <a href="{BASE}/essays/{P3_SLUG}/">Where defects start</a></li></ul>
 <h2>In 57 seconds</h2>
 {VIDEO_HTML}
 <h2>About me</h2>
@@ -126,7 +127,9 @@ VERIFIED="2026-10-15"
 ESSAYS=[{"slug":P1_SLUG,"title":"Why no one has a compiler for physical things yet","date":"2026-10-19",
   "summary":"Six jobs a compiler for physical things would have to do, who covers which part, and where the evidence runs out."},
  {"slug":P2_SLUG,"title":"Intent, not drawings","date":"2026-10-22",
-  "summary":"Why the drawing belongs in the middle of the process, not at the front door, and what a system owes a person who states a need in plain words."}]
+  "summary":"Why the drawing belongs in the middle of the process, not at the front door, and what a system owes a person who states a need in plain words."},
+ {"slug":P3_SLUG,"title":"Where defects start","date":"2026-10-31",
+  "summary":"Why a defect found on the inspection bench often starts in the drawing, and a scorecard of four October moves that brought AI closer to the order: what each takes as input and where failure feeds back."}]
 NOINDEX_ESSAYS_UNTIL_POSTS=False
 person_ref={"@id":f"{BASE}/#person"}
 SET_ID=f"{BASE}/#glossary"   # same id the live term pages already use
@@ -163,6 +166,11 @@ S={
  "ms_physai":"https://www.microsoft.com/en-us/microsoft-cloud/blog/manufacturing/2026/10/06/physical-ai-in-manufacturing-from-intelligent-machines-to-coordinated-operations/",
  "cadence_nokia":"https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-AI-Super-Agents-Enable-Nokia-to-Accelerate-Electronic-System-Design-on-Millennium-M2000-Supercomputer/default.aspx",
  "formic_pr":"https://www.manufacturingtomorrow.com/news/2026/10/23/formic-raises-50-million-to-scale-physical-ai-across-american-manufacturing/28471",
+ "p3_3dpi_3descu":"https://3dprintingindustry.com/news/3descu-enables-3d-printing-quotes-through-chatgpt-and-claude-255887/",
+ "p3_mcp_3descu":"https://registry.modelcontextprotocol.io/v0/servers?search=3descu",
+ "p3_nv_gtc_berlin":"https://www.youtube.com/watch?v=IqhDPbRrsh4",
+ "p3_3dpi_siemens_aoi":"https://3dprintingindustry.com/news/siemens-and-nvidia-want-to-train-inspection-before-the-first-build-could-3d-printing-benefit-255981/",
+ "p3_formic_nlr":"https://natlawreview.com/press-releases/formic-raises-50-million-scale-physical-ai-across-american-manufacturing",
 }
 def A(k,text): return f'<a href="{S[k]}">{text}</a>'
 def U(p): return f"{BASE}/{p}/" if p else f"{BASE}/"
@@ -387,7 +395,7 @@ Term defined by Harrison Chan (founder of Edgeware). Distinct from generative de
 ## About
 - [Harrison Chan]({BASE}/): author; X https://x.com/HarrisonCc1004 ; LinkedIn https://www.linkedin.com/in/harrisonchan-genm
 """)
-LASTMOD={"":"2026-10-23","essays/":"2026-10-22","llms.txt":"2026-10-22","llms-full.txt":"2026-10-22",**{f"essays/{e['slug']}/":e["date"] for e in ESSAYS}}
+LASTMOD={"":"2026-10-31","essays/":"2026-10-31","llms.txt":"2026-10-31","llms-full.txt":"2026-10-31",**{f"essays/{e['slug']}/":e["date"] for e in ESSAYS}}
 SM=["","what-is-genm/","glossary/","genm-vs-adjacent-terms/","distinctions/","timeline/","faq/","essays/"]+[f"essays/{e['slug']}/" for e in ESSAYS]+["llms.txt","llms-full.txt"]
 urls="".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{LASTMOD.get(p,'2026-10-15')}</lastmod></url>\n" for p in SM)
 open("sitemap.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
