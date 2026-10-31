@@ -52,9 +52,9 @@ ESSAY_EXTRA={
    "keywords":"Generative Manufacturing (GenM), intent, drawings, demand-side authorship","same":["p2_li_article"],
    "citation":[]},
  P3_SLUG:{"img":"front-door-scorecard.png","alt":P3_ALT,"after":"<table>","display_date":"31 October 2026",
-   "links":[],
+   "links":[("p3_li_article","LinkedIn article"),("p3_li_post","LinkedIn post"),("p3_x","X thread")],
    "keywords":"Generative Manufacturing (GenM), drawings, defects, inspection, front-door scorecard",
-   "same":[],
+   "same":["p3_li_article"],
    "citation":["thecube_kato","p3_3dpi_3descu","p3_mcp_3descu","cadence_nokia","p3_nv_gtc_berlin","p3_3dpi_siemens_aoi","p3_formic_nlr"]},
 }
 for e in ESSAYS:

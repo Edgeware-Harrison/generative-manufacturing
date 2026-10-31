@@ -503,5 +503,6 @@ I hold that as a criterion, and I haven't shown it working end to end. What thes
 - 3D Printing Industry on Siemens and NVIDIA virtual inspection: https://3dprintingindustry.com/news/siemens-and-nvidia-want-to-train-inspection-before-the-first-build-could-3d-printing-benefit-255981/ . The 85 percent and 40 percent figures are the project's targets.
 - Formic funding release, as syndicated by The National Law Review: https://natlawreview.com/press-releases/formic-raises-50-million-scale-physical-ai-across-american-manufacturing
 
+Also on LinkedIn / X: LinkedIn article · LinkedIn post · X thread
 Reference page: https://whatisgenm.com
 Generative Manufacturing (GenM) is the manufacturing paradigm in which AI compiles human intent into fulfillable physical outcomes, so the demand side speaks in intent and verified engineering paths make good on it.
