@@ -78,6 +78,14 @@
         "@type": "Answer",
         "text": "No. GenM is a paradigm, not a product."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does \"generative\" mean designing from scratch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In Generative Manufacturing (GenM), what the system generates is an engineering path, not a blank-page design. The request is authored by the person with the need: the requester's intent, in their own words. The path is verified under that request's goals and constraints until a working artifact can be delivered. It can reuse a proven design and change only what the request needs. Reusing a proven design is one choice inside that path. CADDi CEO Yushiro Kato gave the practical reason on theCUBE: in manufacturing, he said, change is a risk (theCUBE interview, https://www.youtube.com/watch?v=qhYhW5sSrrw, paraphrased from auto-captions). Where reuse can't meet the request, new geometry is added. We use the full loop, from the request through making to feedback from failures, as the test for any claim, and we don't claim it has been met."
+      }
     }
   ]
 }

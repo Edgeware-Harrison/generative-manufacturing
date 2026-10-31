@@ -111,8 +111,13 @@ FAQ=[("What is Generative Manufacturing (GenM)?",DEF),
 faq={"@context":"https://schema.org","@type":"FAQPage","@id":f"{BASE}/faq/#faq","url":f"{BASE}/faq/","author":{"@id":f"{BASE}/#person"},
  "mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 json.dump(faq,open("schema/faqpage.jsonld","w"),ensure_ascii=False,indent=2)
+# NW-5 FAQ (approved by 主编 2026-10-26; human-voice 41/50). HTML carries the link; JSON-LD carries plain text.
+FAQ_NW5_Q='Does "generative" mean designing from scratch?'
+FAQ_NW5_A="No. In Generative Manufacturing (GenM), what the system generates is an engineering path, not a blank-page design. The request is authored by the person with the need: the requester's intent, in their own words. The path is verified under that request's goals and constraints until a working artifact can be delivered. It can reuse a proven design and change only what the request needs. Reusing a proven design is one choice inside that path. CADDi CEO Yushiro Kato gave the practical reason on theCUBE: in manufacturing, he said, change is a risk ({CITE}). Where reuse can't meet the request, new geometry is added. We use the full loop, from the request through making to feedback from failures, as the test for any claim, and we don't claim it has been met."
+faq["mainEntity"].append({"@type":"Question","name":FAQ_NW5_Q,"acceptedAnswer":{"@type":"Answer","text":FAQ_NW5_A.replace("{CITE}","theCUBE interview, https://www.youtube.com/watch?v=qhYhW5sSrrw, paraphrased from auto-captions")}})
+json.dump(faq,open("schema/faqpage.jsonld","w"),ensure_ascii=False,indent=2)
 fb="<h1>Generative Manufacturing (GenM): FAQ</h1>\n<blockquote>"+DEF+"</blockquote>\n"+"\n".join(
- f"<h2>{q}</h2>\n<p>{a}</p>" for q,a in FAQ)
+ f"<h2>{q}</h2>\n<p>{a}</p>" for q,a in FAQ)+"\n"+f"<h2>{FAQ_NW5_Q}</h2>\n<p>"+FAQ_NW5_A.replace("{CITE}",'<a href="https://www.youtube.com/watch?v=qhYhW5sSrrw">theCUBE interview</a>, paraphrased from auto-captions')+"</p>"
 page("faq","Generative Manufacturing (GenM) FAQ | Harrison Chan",DEF,fb,[faq])
 
 
@@ -142,6 +147,7 @@ S={
  "nist":"https://www.nist.gov/blogs/manufacturing-innovation-blog/digital-manufacturing-small-manufacturers",
  "siemens":"https://www.siemens.com/en-us/technology/digital-manufacturing/",
  "mxd":"https://www.mxdusa.org/our-story/",
+ "thecube_kato":"https://www.youtube.com/watch?v=qhYhW5sSrrw",
  "a3":"https://www.automate.org/industry-insights/should-manufacturers-turn-off-the-lights",
  "assembly":"https://www.assemblymag.com/articles/94982-lights-out-automation-fact-or-fiction",
  "csm":"https://www.csmonitor.com/1981/0415/041542.html",
@@ -154,6 +160,9 @@ S={
  "p2_li_post":"https://www.linkedin.com/feed/update/urn:li:activity:7519011059114889216/",
  "p2_li_article":"https://www.linkedin.com/pulse/intent-drawings-harrison-chan-olxcc/",
  "nv_pr":"https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development",
+ "ms_physai":"https://www.microsoft.com/en-us/microsoft-cloud/blog/manufacturing/2026/10/06/physical-ai-in-manufacturing-from-intelligent-machines-to-coordinated-operations/",
+ "cadence_nokia":"https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-AI-Super-Agents-Enable-Nokia-to-Accelerate-Electronic-System-Design-on-Millennium-M2000-Supercomputer/default.aspx",
+ "formic_pr":"https://www.manufacturingtomorrow.com/news/2026/10/23/formic-raises-50-million-to-scale-physical-ai-across-american-manufacturing/28471",
 }
 def A(k,text): return f'<a href="{S[k]}">{text}</a>'
 def U(p): return f"{BASE}/{p}/" if p else f"{BASE}/"
@@ -231,9 +240,15 @@ ROWS=[
   "GenM isn't 3D printing with an AI layer. The path can end in CNC machining, casting, molding, or assembly."),
  ("Physical AI",f'NVIDIA uses "physical AI systems" for systems such as autonomous vehicles and robots ({A("nv_pr","NVIDIA, 6 Jan 2025")}).',
   "GenM is what Physical AI does to manufacturing."),
+ ("Intent (operator sense, Microsoft)",f'Dayan Rodriguez, Microsoft\'s CVP for Manufacturing and Mobility, describes Physical AI as a loop (perceive, reason, act, then use the result as feedback) and writes: "People set intent, policy, approval, and override while agents interpret context and coordinate work within those boundaries." Microsoft Cloud Blog, 6 Oct 2026 ({A("ms_physai","Microsoft")}; checked 2026-10-24).',
+  "Here intent belongs to the people who run the factory. In GenM, intent means the requester's intent, in their own words: the person outside the factory who needs the thing. Both kinds of intent can live in one system. The loops start in different places."),
+ ("AI Super Agent (Cadence)",f'Cadence says its AuraStack AI Super Agent "automates and coordinates electronic system design tasks, including schematic capture, placement, routing and multi-objective optimization", and that Nokia is using it to accelerate "key design and analysis workflows by 5X". Cadence press release, 21 Oct 2026 ({A("cadence_nokia","Cadence Newsroom")}; checked 2026-10-24).',
+  "This speeds up engineering work inside an engineering organization, and the input is an engineering task. GenM asks whether the requester's own words can be the input."),
+ ("Commercialization platform for physical AI (Formic)",f'Formic calls itself "the commercialization platform for physical AI" and says it "takes responsibility for the outcome of its systems, not just the installation", through a Robots-as-a-Service model. Formic press release, 22 Oct 2026, as syndicated by ManufacturingTomorrow ({A("formic_pr","Formic release")}; checked 2026-10-24).',
+  "This is about getting robots to work reliably in production for manufacturers, the execution side of the loop. Responsibility for the outcome is close to what GenM means by a fulfillable commitment. GenM asks for that commitment to be made to the requester."),
 ]
 tbl='<table>\n<tr><th>Term</th><th>As defined or described by others (sourced)</th><th>How GenM differs</th></tr>\n'+"\n".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in ROWS)+"\n</table>"
-page("genm-vs-adjacent-terms","GenM vs adjacent terms | Harrison Chan","How Generative Manufacturing (GenM) differs from generative design, other uses of generative manufacturing, lights-out, digital and additive manufacturing, and Physical AI.",
+page("genm-vs-adjacent-terms","GenM vs adjacent terms | Harrison Chan","How Generative Manufacturing (GenM) differs from generative design, other uses of generative manufacturing, lights-out, digital and additive manufacturing, Physical AI, and newer terms such as operator intent, AI Super Agent, and the commercialization platform for physical AI.",
 f'''<h1>GenM vs adjacent terms</h1>
 <blockquote>{DEF}</blockquote>
 <p><strong>What this page is for:</strong> a side-by-side comparison of GenM with neighbouring ideas. For credit to earlier uses of the same phrase, with dates, see <a href="{U("distinctions")}">Distinctions</a>.</p>
@@ -360,7 +375,7 @@ Term defined by Harrison Chan (founder of Edgeware). Distinct from generative de
 ## Core
 - [What is Generative Manufacturing (GenM)?]({BASE}/what-is-genm/): canonical definition, paradigm (A) + rights claim (B), what it is not
 - [Glossary]({BASE}/glossary/): GenM terms and sourced definitions of adjacent terms
-- [GenM vs adjacent terms]({BASE}/genm-vs-adjacent-terms/): side-by-side comparison with generative design, lights-out, digital and additive manufacturing, Physical AI
+- [GenM vs adjacent terms]({BASE}/genm-vs-adjacent-terms/): side-by-side comparison with generative design, lights-out, digital and additive manufacturing, Physical AI, operator intent (Microsoft), AI Super Agent (Cadence), commercialization platform for physical AI (Formic)
 - [Distinctions]({BASE}/distinctions/): credit to earlier uses of the phrase (CMU MFI, CloudNC), with dates
 - [Timeline]({BASE}/timeline/): dated, sourced events; unverified items marked
 - [FAQ]({BASE}/faq/): short answers to common questions

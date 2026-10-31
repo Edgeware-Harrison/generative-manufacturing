@@ -149,6 +149,12 @@ Additive manufacturing | Joining materials to make parts from 3D model data, usu
 
 Physical AI | NVIDIA uses "physical AI systems" for systems such as autonomous vehicles and robots (NVIDIA, 6 Jan 2025). | GenM is what Physical AI does to manufacturing. | 
 
+Intent (operator sense, Microsoft) | Dayan Rodriguez, Microsoft's CVP for Manufacturing and Mobility, describes Physical AI as a loop (perceive, reason, act, then use the result as feedback) and writes: "People set intent, policy, approval, and override while agents interpret context and coordinate work within those boundaries." Microsoft Cloud Blog, 6 Oct 2026 (Microsoft; checked 2026-10-24). | Here intent belongs to the people who run the factory. In GenM, intent means the requester's intent, in their own words: the person outside the factory who needs the thing. Both kinds of intent can live in one system. The loops start in different places. | 
+
+AI Super Agent (Cadence) | Cadence says its AuraStack AI Super Agent "automates and coordinates electronic system design tasks, including schematic capture, placement, routing and multi-objective optimization", and that Nokia is using it to accelerate "key design and analysis workflows by 5X". Cadence press release, 21 Oct 2026 (Cadence Newsroom; checked 2026-10-24). | This speeds up engineering work inside an engineering organization, and the input is an engineering task. GenM asks whether the requester's own words can be the input. | 
+
+Commercialization platform for physical AI (Formic) | Formic calls itself "the commercialization platform for physical AI" and says it "takes responsibility for the outcome of its systems, not just the installation", through a Robots-as-a-Service model. Formic press release, 22 Oct 2026, as syndicated by ManufacturingTomorrow (Formic release; checked 2026-10-24). | This is about getting robots to work reliably in production for manufacturers, the execution side of the loop. Responsibility for the outcome is close to what GenM means by a fulfillable commitment. GenM asks for that commitment to be made to the requester. | 
+
 ## Same words, earlier use
 
 Carnegie Mellon's Manufacturing Futures Institute and CloudNC both used "generative manufacturing" before this site existed. The credit and dates are on Distinctions.
@@ -269,6 +275,10 @@ The object, its quality, its timeline, and whether it can actually be delivered,
 ## Is there a GenM product I can buy?
 
 No. GenM is a paradigm, not a product.
+
+## Does "generative" mean designing from scratch?
+
+No. In Generative Manufacturing (GenM), what the system generates is an engineering path, not a blank-page design. The request is authored by the person with the need: the requester's intent, in their own words. The path is verified under that request's goals and constraints until a working artifact can be delivered. It can reuse a proven design and change only what the request needs. Reusing a proven design is one choice inside that path. CADDi CEO Yushiro Kato gave the practical reason on theCUBE: in manufacturing, he said, change is a risk (theCUBE interview, paraphrased from auto-captions). Where reuse can't meet the request, new geometry is added. We use the full loop, from the request through making to feedback from failures, as the test for any claim, and we don't claim it has been met.
 
 ---
 URL: https://whatisgenm.com/essays/

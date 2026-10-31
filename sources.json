@@ -10,6 +10,7 @@
   "nist": "https://www.nist.gov/blogs/manufacturing-innovation-blog/digital-manufacturing-small-manufacturers",
   "siemens": "https://www.siemens.com/en-us/technology/digital-manufacturing/",
   "mxd": "https://www.mxdusa.org/our-story/",
+  "thecube_kato": "https://www.youtube.com/watch?v=qhYhW5sSrrw",
   "a3": "https://www.automate.org/industry-insights/should-manufacturers-turn-off-the-lights",
   "assembly": "https://www.assemblymag.com/articles/94982-lights-out-automation-fact-or-fiction",
   "csm": "https://www.csmonitor.com/1981/0415/041542.html",
@@ -21,6 +22,9 @@
   "p2_x": "https://x.com/HarrisonCc1004/status/2113245073098018998",
   "p2_li_post": "https://www.linkedin.com/feed/update/urn:li:activity:7519011059114889216/",
   "p2_li_article": "https://www.linkedin.com/pulse/intent-drawings-harrison-chan-olxcc/",
-  "nv_pr": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development"
+  "nv_pr": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development",
+  "ms_physai": "https://www.microsoft.com/en-us/microsoft-cloud/blog/manufacturing/2026/10/06/physical-ai-in-manufacturing-from-intelligent-machines-to-coordinated-operations/",
+  "cadence_nokia": "https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-AI-Super-Agents-Enable-Nokia-to-Accelerate-Electronic-System-Design-on-Millennium-M2000-Supercomputer/default.aspx",
+  "formic_pr": "https://www.manufacturingtomorrow.com/news/2026/10/23/formic-raises-50-million-to-scale-physical-ai-across-american-manufacturing/28471"
  }
 }
