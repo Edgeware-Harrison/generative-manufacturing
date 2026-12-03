@@ -4,6 +4,7 @@ DEF="Generative Manufacturing (GenM) is the manufacturing paradigm in which AI c
 P1_SLUG="why-no-one-has-a-compiler-for-physical-things-yet"
 P2_SLUG="intent-not-drawings"
 P3_SLUG="where-defects-start"
+P4_SLUG="point-tools-vs-compiler"
 BIO="Harrison Chan, founder of Edgeware, defining Generative Manufacturing (GenM)."
 person={"@context":"https://schema.org","@type":"Person","@id":f"{BASE}/#person","name":"Harrison Chan","description":BIO,
  "jobTitle":"Founder","worksFor":{"@type":"Organization","name":"Edgeware"},
@@ -71,7 +72,7 @@ page("","Generative Manufacturing (GenM) | Harrison Chan",DEF,f'''<h1>Generative
 <p>Generative Manufacturing is my definition of the shift that starts to undo that separation.</p>
 <ul><li><a href="{BASE}/what-is-genm/">What is Generative Manufacturing (GenM)?</a>: the canonical definition</li>
 <li><a href="{BASE}/distinctions/">How Generative Manufacturing (GenM) differs from other uses of the term</a></li>
-<li><a href="{BASE}/essays/">Essays</a>, including <a href="{BASE}/essays/{P1_SLUG}/">Why no one has a compiler for physical things yet</a>, <a href="{BASE}/essays/{P2_SLUG}/">Intent, not drawings</a> and <a href="{BASE}/essays/{P3_SLUG}/">Where defects start</a></li></ul>
+<li><a href="{BASE}/essays/">Essays</a>, including <a href="{BASE}/essays/{P1_SLUG}/">Why no one has a compiler for physical things yet</a>, <a href="{BASE}/essays/{P2_SLUG}/">Intent, not drawings</a>, <a href="{BASE}/essays/{P3_SLUG}/">Where defects start</a> and <a href="{BASE}/essays/{P4_SLUG}/">Point tools vs. compiler: where manufacturing-AI money is going</a></li></ul>
 <h2>In 57 seconds</h2>
 {VIDEO_HTML}
 <h2>About me</h2>
@@ -129,7 +130,9 @@ ESSAYS=[{"slug":P1_SLUG,"title":"Why no one has a compiler for physical things y
  {"slug":P2_SLUG,"title":"Intent, not drawings","date":"2026-10-22",
   "summary":"Why the drawing belongs in the middle of the process, not at the front door, and what a system owes a person who states a need in plain words."},
  {"slug":P3_SLUG,"title":"Where defects start","date":"2026-10-31",
-  "summary":"Why a defect found on the inspection bench often starts in the drawing, and a scorecard of four October moves that brought AI closer to the order: what each takes as input and where failure feeds back."}]
+  "summary":"Why a defect found on the inspection bench often starts in the drawing, and a scorecard of four October moves that brought AI closer to the order: what each takes as input and where failure feeds back."},
+ {"slug":P4_SLUG,"title":"Point tools vs. compiler: where manufacturing-AI money is going","date":"2026-11-07",
+  "summary":"Six venture financings and two corporate moves mapped to the manufacturing step each one funds, and the four-part compiler test nobody has passed yet."}]
 NOINDEX_ESSAYS_UNTIL_POSTS=False
 person_ref={"@id":f"{BASE}/#person"}
 SET_ID=f"{BASE}/#glossary"   # same id the live term pages already use
@@ -174,6 +177,18 @@ S={
  "p3_nv_gtc_berlin":"https://www.youtube.com/watch?v=IqhDPbRrsh4",
  "p3_3dpi_siemens_aoi":"https://3dprintingindustry.com/news/siemens-and-nvidia-want-to-train-inspection-before-the-first-build-could-3d-printing-benefit-255981/",
  "p3_formic_nlr":"https://natlawreview.com/press-releases/formic-raises-50-million-scale-physical-ai-across-american-manufacturing",
+ "p4_divergent_prn":"https://www.prnewswire.com/news-releases/divergent-announces-290-million-series-e-to-scale-digital-manufacturing-platform-and-meet-growing-us-defense-production-demand-302555989.html",
+ "p4_arda_cnbc":"https://www.cnbc.com/2026/10/20/ex-openai-executive-builds-1point5-billion-ai-manufacturing-startup-arda.html",
+ "p4_arda_accel":"https://www.accel.com/news/our-investment-in-arda",
+ "p4_tractian_prn":"https://www.prnewswire.com/news-releases/tractians-130m-series-d-values-the-company-at-1-4b-to-scale-physical-ai-for-asset-heavy-industries-302917313.html",
+ "p4_caddi_fortune":"https://fortune.com/2026/09/15/caddi-manufacturing-startup-valuation-funding-round-series-d-exclusive/",
+ "p4_foundry_bw":"https://www.businesswire.com/news/home/20261028508802/en/Foundry-Robotics-Raises-%24100-Million-Series-A-to-Build-Americas-First-Autonomous-Factory-for-Assembly",
+ "p4_cloudnc_tc":"https://techcrunch.com/2026/09/08/cloudnc-raises-20m-to-automate-manufacturings-most-pressing-bottlenecks/",
+ "p4_kddi":"https://newsroom.kddi.com/news/detail/kddi_nr-1209_4783.html",
+ "p4_omron":"https://industrial.omron.eu/en/news-discover/news/omron-signs-agreement-to-acquire-onlogic",
+ "p4_omron_cna":"https://www.channelnewsasia.com/business/japans-omron-buy-us-industrial-pc-firm-onlogic-675-million-in-physical-ai-push-6454536",
+ "p4_atomic_tbpn":"https://www.tbpndigest.com/story/2026-10-13/atomic-machines-emerges-from-6-years-of-stealth-with-250m-raised-to-build-matter-compilers-for-micro-machines/transcript",
+ "p4_limitless_imts":"https://www.aerospacemanufacturinganddesign.com/news/imts-2026-conference-the-first-ai-machinist-automating-cnc-cmm-and-dfm-end-to-end/",
 }
 def A(k,text): return f'<a href="{S[k]}">{text}</a>'
 def U(p): return f"{BASE}/{p}/" if p else f"{BASE}/"
@@ -398,7 +413,7 @@ Term defined by Harrison Chan (founder of Edgeware). Distinct from generative de
 ## About
 - [Harrison Chan]({BASE}/): author; X https://x.com/HarrisonCc1004 ; LinkedIn https://www.linkedin.com/in/harrisonchan-genm
 """)
-LASTMOD={"":"2026-10-31","essays/":"2026-10-31","llms.txt":"2026-10-31","llms-full.txt":"2026-10-31",**{f"essays/{e['slug']}/":e["date"] for e in ESSAYS}}
+LASTMOD={"":"2026-11-07","essays/":"2026-11-07","llms.txt":"2026-11-07","llms-full.txt":"2026-11-07",**{f"essays/{e['slug']}/":e["date"] for e in ESSAYS}}
 SM=["","what-is-genm/","glossary/","genm-vs-adjacent-terms/","distinctions/","timeline/","faq/","essays/"]+[f"essays/{e['slug']}/" for e in ESSAYS]+["llms.txt","llms-full.txt"]
 urls="".join(f"  <url><loc>{BASE}/{p}</loc><lastmod>{LASTMOD.get(p,'2026-10-15')}</lastmod></url>\n" for p in SM)
 open("sitemap.xml","w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

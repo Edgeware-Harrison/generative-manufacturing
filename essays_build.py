@@ -8,6 +8,10 @@ def _inline(t):
     return _r.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)",lambda m:f'<a href="{m.group(2)}">{m.group(1)}</a>',t)
 def md2html(md):
     md=_r.sub(r"\A---\n.*?\n---\n","",md,flags=_r.S)
+    # Approved copy sometimes omits the blank line other essays put before a
+    # heading or the locked definition. Keep those as their own blocks.
+    md=_r.sub(r"([^\n])\n(#{1,6} )", r"\1\n\n\2", md)
+    md=_r.sub(r"([^\n])\n("+_r.escape(DEF)+r")(\n?)\Z", r"\1\n\n\2\n", md)
     out=[];title=None;lst=[]
     def flush():
         if lst: out.append("<ul>\n"+"\n".join(f"<li>{_inline(x)}</li>" for x in lst)+"\n</ul>"); lst.clear()
@@ -42,6 +46,9 @@ P3_ALT=("Front-door scorecard: four moves that bring AI closer to the order, sco
          "in simulation a vibration problem goes back to the design agent, and after the build is not stated. "
          "CADDi: input is a requirement an engineer receives from a customer, and the AI finds the closest past designs; who signs is not stated for the AI tool; "
          "inspection data on similar past parts reaches engineers through a data flywheel from downstream to upstream.")
+P4_ALT=("Horizontal bar chart of six manufacturing-AI venture financings Sept 2025 to Oct 2026 in millions of dollars, "
+        "labeled by the manufacturing step each funds: Divergent 290 design-print-assembly, Arda 230 line re-programming, "
+        "Tractian 130 maintenance, CADDi 114 procurement and quoting, Foundry Robotics 100 assembly, CloudNC 20 CAM programming and quoting. Total 884.")
 ESSAY_EXTRA={
  P1_SLUG:{"img":"translator-chain.png","alt":P1_ALT,"after":"<p>Follow a custom order","display_date":"19 October 2026",
    "links":[("p1_li_article","LinkedIn article"),("p1_li_post","LinkedIn post"),("p1_x","X thread")],
@@ -56,6 +63,11 @@ ESSAY_EXTRA={
    "keywords":"Generative Manufacturing (GenM), drawings, defects, inspection, front-door scorecard",
    "same":["p3_li_article"],
    "citation":["thecube_kato","p3_3dpi_3descu","p3_mcp_3descu","cadence_nokia","p3_nv_gtc_berlin","p3_3dpi_siemens_aoi","p3_formic_nlr"]},
+ P4_SLUG:{"img":"capital-map-chart.png","alt":P4_ALT,"after":"<table>","display_date":"7 November 2026",
+   "links":[],
+   "keywords":"Generative Manufacturing (GenM), capital map, point tools",
+   "same":[],
+   "citation":["p4_divergent_prn","p4_arda_cnbc","p4_arda_accel","p4_tractian_prn","p4_caddi_fortune","p4_foundry_bw","p4_cloudnc_tc","p4_kddi","p4_omron","p4_omron_cna","p4_atomic_tbpn","p4_limitless_imts"]},
 }
 for e in ESSAYS:
     x=ESSAY_EXTRA[e["slug"]]
